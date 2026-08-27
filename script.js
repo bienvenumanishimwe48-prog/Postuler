@@ -1,3 +1,4 @@
+const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycby6J7YejSrifD7LWPvXdtgiiKqEgmo2sFaxRFnKFhDqg34MRWnsRPuVRqeWUff9X-30/exec';
 const countrySelect = document.getElementById('country');
 const universitySelect = document.getElementById('university');
 const loadingCountry = document.getElementById('loadingCountry');
