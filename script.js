@@ -1,5 +1,6 @@
-
+// Remplacez cette URL par votre lien d'application Web Google Apps Script
 const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycby6J7YejSrifD7LWPvXdtgiiKqEgmo2sFaxRFnKFhDqg34MRWnsRPuVRqeWUff9X-30/exec';
+
 const countrySelect = document.getElementById('country');
 const universitySelect = document.getElementById('university');
 const loadingCountry = document.getElementById('loadingCountry');
@@ -8,7 +9,7 @@ const loadingUniv = document.getElementById('loadingUniv');
 // Variable globale pour stocker le fichier complet des universités du monde
 let allUniversitiesData = [];
 
-// API CDN open-source autorisée en local comme en serveur (Contient toutes les universités du monde)
+// API CDN open-source autorisée en local comme en serveur
 const UNIVERSITIES_CDN_API = 'https://cdn.jsdelivr.net/gh/Hipo/university-domains-list@master/world_universities_and_domains.json';
 
 // 1. Charger la base de données au démarrage de la page
@@ -81,10 +82,44 @@ countrySelect.addEventListener('change', function() {
   universitySelect.disabled = false;
 });
 
-// 3. Traitement du formulaire
+// 3. Traitement du formulaire et envoi vers Google Sheets
 document.getElementById('applicationForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const formData = new FormData(this);
 
-  alert(`Candidature soumise avec succès !\n\nNom: ${formData.get('fullname')}\nPays: ${formData.get('country')}\nUniversité: ${formData.get('university')}\nProgramme: ${formData.get('program')}`);
+  const formData = {
+    fullname: document.getElementById('fullname').value,
+    email: document.getElementById('email').value,
+    country: document.getElementById('country').value,
+    university: document.getElementById('university').value,
+    program: document.getElementById('program').value
+  };
+
+  const btnSubmit = document.querySelector('.btn-submit');
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = "Envoi en cours...";
+
+  fetch(GOOGLE_SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(formData)
+  })
+  .then(() => {
+    alert(`Candidature envoyée et enregistrée sur Google Sheets !\n\nNom: ${formData.fullname}\nPays: ${formData.country}\nUniversité: ${formData.university}\nProgramme: ${formData.program}`);
+    
+    // Réinitialisation du formulaire
+    document.getElementById('applicationForm').reset();
+    universitySelect.disabled = true;
+    universitySelect.innerHTML = '<option value="">-- Choisissez d\'abord un pays --</option>';
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = "Soumettre la candidature";
+  })
+  .catch(error => {
+    console.error('Erreur:', error);
+    alert("Erreur lors de l'enregistrement de la candidature.");
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = "Soumettre la candidature";
+  });
 });
