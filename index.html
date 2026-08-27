@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidature Universitaire - API CDN</title>
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #34495e;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+
+    .form-group select:disabled {
+      background-color: #e9ecef;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: #2980b9;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #7f8c8d;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Candidature Universitaire</h2>
+    <form id="applicationForm">
+      
+      <div class="form-group">
+        <label for="fullname">Nom Complet :</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Ex: Jean Dupont" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse Email :</label>
+        <input type="email" id="email" name="email" placeholder="Ex: jean.dupont@example.com" required>
+      </div>
+
+      <!-- Sélection du Pays -->
+      <div class="form-group">
+        <label for="country">Pays d'étude :</label>
+        <select id="country" name="country" disabled required>
+          <option value="">Chargement des pays depuis l'API CDN...</option>
+        </select>
+        <div id="loadingCountry" class="status-text">Téléchargement des pays en cours...</div>
+      </div>
+
+      <!-- Sélection de l'Université -->
+      <div class="form-group">
+        <label for="university">Université :</label>
+        <select id="university" name="university" disabled required>
+          <option value="">-- Choisissez d'abord un pays --</option>
+        </select>
+        <div id="loadingUniv" class="status-text" style="display: none;">Chargement des universités...</div>
+      </div>
+
+      <div class="form-group">
+        <label for="program">Programme d'études désiré :</label>
+        <input type="text" id="program" name="program" placeholder="Ex: Génie Logiciel / Data Science" required>
+      </div>
+
+      <button type="submit" class="btn-submit">Soumettre la candidature</button>
+    </form>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
